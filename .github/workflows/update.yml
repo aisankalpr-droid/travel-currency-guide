@@ -2,8 +2,8 @@ name: Update Travel & Currency Data
 
 on:
   schedule:
-    - cron: '0 9 * * *' # Runs daily at 09:00 UTC (2:30 PM IST)
-  workflow_dispatch:    # Adds a manual "Run workflow" button so you can test right now
+    - cron: '0 9 * * *'
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -16,6 +16,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Install dependencies
+        run: pip install requests
       - name: Run data update script
         env:
           RESTCOUNTRIES_API_KEY: ${{ secrets.RESTCOUNTRIES_API_KEY }}
